@@ -1,0 +1,13 @@
+Analista de Sistemas Júnior (vaga fictícia)
+
+Buscamos uma pessoa para sustentar e evoluir integrações entre sistemas.
+
+Requisitos:
+- SQL e PostgreSQL para consultas e relatórios
+- Node.js com TypeScript e APIs REST
+- Noções de AWS (Lambda, S3)
+- Docker e Git
+- Inglês intermediário
+- Superior completo ou cursando em tecnologia
+
+Diferenciais: IA generativa, Kubernetes, experiência com ERP.
