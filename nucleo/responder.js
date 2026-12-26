@@ -4,7 +4,7 @@ import { POR_ID, TRECHOS } from './base.js';
 import { buscar } from './busca.js';
 import { proteger, esconderDados, LIMITE_PERGUNTA, LIMITE_VAGA } from './guarda.js';
 import { montarPrompt } from './instrucoes.js';
-import { pronta } from './prontas.js';
+import { pronta, DELICADAS } from './prontas.js';
 import { reconhecer } from './tecnologias.js';
 import { plano, tokens } from './texto.js';
 
@@ -56,9 +56,12 @@ export function responder(entrada) {
 }
 
 // Perguntas que não precisam de modelo: bloqueadas, sobre o próprio chat ou sobre tecnologia que não aparece.
-export const precisaDeNuvem = (r) => r.tipo !== 'bloqueio' && !r.partes.every((p) => !p.fontes.length && r.tipo === 'resposta') && !reconhecer(r.pergunta).some((t) => !t.nivel);
+// Nem as delicadas, que têm resposta escrita à mão.
+export const precisaDeNuvem = (r) => r.tipo !== 'bloqueio' && !(r.origem === 'Resposta escrita à mão' && DELICADAS.test(plano(r.pergunta))) && !r.partes.every((p) => !p.fontes.length && r.tipo === 'resposta') && !reconhecer(r.pergunta).some((t) => !t.nivel);
 
-const AVISOS = { limite: 'O limite grátis de hoje acabou', ritmo: 'Muitas perguntas em pouco tempo', demora: 'A IA demorou demais' };
+export const guiaDe = (r) => (r.origem === 'Resposta escrita à mão' ? r.partes.filter((p) => p.fontes.length) : []);
+
+const AVISOS = { limite: 'O limite grátis de hoje acabou', ritmo: 'Muitas perguntas em pouco tempo', demora: 'A IA demorou demais', 'nada passou na conferência': 'A resposta da IA não passou na conferência' };
 export function juntarNuvem(local, n) {
   const inicio = local.etapas.slice(0, 2);
   if (n.tipo === 'bloqueio') return { ...local, tipo: 'bloqueio', origem: n.regra, partes: [{ texto: 'Essa pergunta foi bloqueada pelas regras do chat.', fontes: [] }] };
@@ -67,7 +70,7 @@ export function juntarNuvem(local, n) {
     return { ...local, aviso: `${aviso}. Esta é uma resposta pronta.`, etapas: [...inicio, etapa('Nuvem', 'Plano B', `${aviso}. A página respondeu sozinha.`, false), ...local.etapas.slice(2)] };
   }
   const cortes = n.cortadas.length, partes = n.tipo === 'naosei' ? [{ texto: 'Não encontrei isso no material público do Felipe, então prefiro não responder. Vale perguntar direto pelo LinkedIn.', fontes: [] }] : n.partes;
-  return { ...local, tipo: n.tipo, origem: 'Escrita por IA', partes, achados: n.achados, entrada: n.entrada, saida: n.saida, ms: n.ms, nuvem: true, prompt: montarPrompt(local.pergunta, n.ids), etapas: [...inicio,
+  return { ...local, tipo: n.tipo, origem: 'Escrita por IA', partes, achados: n.achados, entrada: n.entrada, saida: n.saida, ms: n.ms, nuvem: true, prompt: montarPrompt(local.pergunta, n.ids, guiaDe(local)), etapas: [...inicio,
     etapa('Busca', 'RAG e embeddings', `Comparei o significado da pergunta com ${TRECHOS.length} trechos em ${n.msBusca} ms.`),
     etapa('Contexto', 'Tokens e prompt', `O modelo leu ${n.ids.length} trechos e as instruções: ${n.entrada} tokens.`),
     etapa('Resposta', 'Modelo de IA', `${n.modelo}, temperatura ${String(n.temperatura).replace('.', ',')}, escreveu ${n.saida} tokens.`),
@@ -76,7 +79,9 @@ export function juntarNuvem(local, n) {
 
 export function compararVaga(entrada) {
   const inicio = performance.now();
-  const { texto, tipos } = esconderDados(entrada.trim().slice(0, LIMITE_VAGA));
+  // Endereço de site não é descrição de vaga: sai antes, para "desenvolvedor-java" no link não contar como requisito.
+  const semLink = entrada.replace(/(https?:\/\/|www\.)\S+/gi, ' ').trim(), soLink = !semLink && !!entrada.trim();
+  const { texto, tipos } = esconderDados(semLink.slice(0, LIMITE_VAGA));
   const p = plano(texto);
   const techs = reconhecer(texto);
   const item = (t) => ({ nome: t.nome, ...(t.prova && { id: t.prova.id, frase: POR_ID.get(t.prova.id).frases[t.prova.frase] }) });
@@ -95,5 +100,5 @@ export function compararVaga(entrada) {
     etapa('Comparação', 'RAG', 'Cada requisito foi procurado no material público, com a frase que serve de prova.'),
     etapa('Sem nota final', 'IA responsável', 'De propósito, não dou porcentagem: a decisão sobre uma pessoa deve ser de outra pessoa.'),
   ];
-  return { tipo: 'vaga', total, uso, estudo, falta, conferir, etapas, achados: [], prompt: '', entrada: tokens(texto), ms: performance.now() - inicio };
+  return { tipo: 'vaga', soLink, total, uso, estudo, falta, conferir, etapas, achados: [], prompt: '', entrada: tokens(texto), ms: performance.now() - inicio };
 }
