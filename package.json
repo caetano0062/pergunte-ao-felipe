@@ -1,0 +1,1 @@
+{"type":"module","private":true,"scripts":{"testar":"node testes/conferir-base.mjs && node testes/avaliar.mjs && node testes/nuvem.mjs"}}

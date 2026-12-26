@@ -1,0 +1,14 @@
+{
+  "name": "pergunte-ao-felipe",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "ai": { "binding": "AI" },
+  // Freio por visitante: 8 perguntas por minuto. O freio do dia é o próprio plano grátis, que para sozinho.
+  "ratelimits": [{ "name": "FREIO", "namespace_id": "1001", "simple": { "limit": 8, "period": 60 } }],
+  "vars": {
+    "MODELO": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "MODELO_BUSCA": "@cf/baai/bge-m3",
+    "TEMPERATURA": "0.2",
+    "ORIGENS": "https://caetano0062.github.io,http://localhost:4190,http://127.0.0.1:4190"
+  }
+}

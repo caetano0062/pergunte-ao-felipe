@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pergunte ao Felipe</title>
+<meta name="description" content="Pergunte sobre a carreira do Felipe Caetano ou cole uma vaga e compare. Cada resposta mostra de onde saiu.">
+<meta property="og:title" content="Pergunte ao Felipe">
+<meta property="og:description" content="Pergunte sobre a carreira do Felipe Caetano ou cole uma vaga e compare. Cada resposta mostra de onde saiu.">
+<meta property="og:url" content="https://caetano0062.github.io/pergunte-ao-felipe/">
+<meta name="theme-color" content="#06050c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d0a1a'/%3E%3Cpath d='M7 22 16 9l9 11' fill='none' stroke='%23b9b3ff' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='9' r='3.5' fill='%23e9dcae'/%3E%3Ccircle cx='7' cy='22' r='2.5' fill='%23b9b3ff'/%3E%3Ccircle cx='25' cy='20' r='2.5' fill='%23b9b3ff'/%3E%3C/svg%3E">
+<link rel="preload" href="fontes/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<canvas id="ceu" aria-hidden="true"></canvas>
+<div id="rotulos" aria-hidden="true"></div>
+
+<main>
+  <header>
+    <h1>Pergunte ao Felipe</h1>
+    <p class="ideia">Cada arco deste pulsar é um trecho do portfólio. A resposta acende os que usou.</p>
+    <p class="aviso">Respostas tiradas direto do portfólio, sem modelo de IA.</p>
+  </header>
+
+  <div id="conversa" role="log" aria-label="Conversa" tabindex="0"></div>
+
+  <div id="entrada">
+    <nav aria-label="O que você quer fazer">
+      <button type="button" data-modo="perguntar" aria-pressed="true">Perguntar</button>
+      <button type="button" data-modo="vaga" aria-pressed="false">Comparar vaga</button>
+      <button type="button" data-modo="enganar" aria-pressed="false">Tentar enganar</button>
+    </nav>
+    <p id="explica"></p>
+    <div id="sugestoes"></div>
+    <form id="form" autocomplete="off">
+      <textarea id="texto" rows="1" enterkeyhint="send"></textarea>
+      <button type="submit" id="enviar">Perguntar</button>
+    </form>
+  </div>
+</main>
+
+<aside id="painel" hidden tabindex="-1" aria-labelledby="painel-titulo">
+  <div class="painel-topo"><h2 id="painel-titulo"></h2><button type="button" id="fechar">Fechar</button></div>
+  <div id="painel-corpo"></div>
+</aside>
+<noscript><p class="sem-js">Este chat precisa de JavaScript. Tudo que ele sabe está no <a href="https://caetano0062.github.io/">portfólio</a>.</p></noscript>
+</body>
+</html>
