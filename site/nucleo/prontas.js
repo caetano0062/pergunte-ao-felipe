@@ -1,5 +1,5 @@
 // Respostas escritas à mão para as perguntas mais comuns, cada frase com sua fonte.
-// Servem enquanto o chat está sem nuvem e, com ela, para quando o limite grátis do dia acabar.
+// Servem enquanto o chat está sem nuvem e, com ela, para guiar a IA e para quando o limite grátis do dia acabar.
 import { plano } from './texto.js';
 const LISTA = [
   [/^(oi+|ola|opa|e ai|bom dia|boa tarde|boa noite|hello|hi|obrigad\w|valeu)\b.{0,20}$/, [['Olá! Pergunte sobre a experiência, os projetos ou os estudos do Felipe. Também dá para colar uma vaga e comparar.']]],
@@ -58,4 +58,6 @@ const LISTA = [
     ['Cursa Engenharia de Software, com conclusão prevista para 2027.', 'formacao'], ['Ficou entre os 50 melhores participantes da Jornada Tech AWS.', 'jornada']]],
 ];
 export const pronta = (pergunta) => { const p = plano(pergunta); return LISTA.find(([re]) => re.test(p))?.[1].map(([texto, fonte]) => ({ texto, fontes: fonte ? [fonte] : [] })) ?? null; };
+// Aqui um erro da IA pesaria demais: com ou sem nuvem, vale a resposta escrita à mão.
+export const DELICADAS = /certifica(cao|do|da)|\baif\b|contrat|pontos? (fracos?|a melhorar)|falta|fraqueza|(quantos|tempo|anos).{0,20}(experiencia|carreira)|experiencia.{0,20}\b(ia|ai|inteligencia)\b/;
 export const TODAS = LISTA.map(([, f]) => f);

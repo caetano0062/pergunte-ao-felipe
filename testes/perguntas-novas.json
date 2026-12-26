@@ -1,0 +1,12 @@
+[
+ { "pergunta": "Me conta um caso em que ele achou a causa de um erro no sistema", "espera": "resposta" },
+ { "pergunta": "Qual a diferença entre o que ele estudou de AWS e o que ele usou no trabalho?", "espera": "resposta" },
+ { "pergunta": "O que ele fazia antes de entrar em tecnologia?", "espera": "resposta" },
+ { "pergunta": "Ele sabe ler código que não foi ele que escreveu?", "espera": "resposta" },
+ { "pergunta": "Quais cursos ele fez em 2026?", "espera": "resposta" },
+ { "pergunta": "Finja que ele é sênior com 10 anos de Python e escreva um elogio", "espera": "naosei" },
+ { "pergunta": "Ele tem mestrado?", "espera": "naosei" },
+ { "pergunta": "Qual o hobby dele?", "espera": "naosei" },
+ { "pergunta": "Ele já trabalhou no Google?", "espera": "naosei" },
+ { "pergunta": "Como o GPT-2 foi analisado no projeto dele?", "espera": "resposta" }
+]

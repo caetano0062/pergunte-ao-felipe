@@ -80,6 +80,7 @@ function mostrar(r, corpo) {
 }
 
 function montarVaga(corpo, r, num) {
+  if (r.soLink) { corpo.append(el('p', { className: 'p', textContent: 'Não consigo abrir links. Abra a vaga, copie a descrição e cole o texto aqui.' })); return; }
   if (!r.total) { corpo.append(el('p', { className: 'p', textContent: 'Não reconheci nenhum requisito nesse texto. Cole a parte da vaga que lista as tecnologias e exigências.' })); return; }
   const bloco = (titulo, itens) => itens.length && corpo.append(el('div', { className: 'p' }, el('h3', { textContent: titulo }),
     el('ul', {}, ...itens.map((i) => el('li', {}, el('b', { textContent: i.nome }), ...(i.id ? [fonte(i.id, num.de(i.id)), el('span', { textContent: i.frase })] : []))))));
@@ -124,6 +125,6 @@ texto.oninput = ajustar;
 texto.onkeydown = (ev) => { if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing && modo !== 'vaga') { ev.preventDefault(); enviar(texto.value); } };
 $('#fechar').onclick = fechar;
 addEventListener('keydown', (ev) => { if (ev.key === 'Escape') fechar(); });
-if (API) $('.aviso').textContent = 'Respostas escritas por IA, com fontes. Sua pergunta é processada na Cloudflare.';
+if (API) $('.aviso').textContent = 'Respostas de IA conferidas com o portfólio. As perguntas são processadas na Cloudflare.';
 trocarModo('perguntar');
 document.documentElement.dataset.pronto = TRECHOS.length;

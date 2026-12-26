@@ -14,5 +14,7 @@ for (const c of casos) {
   if (!certo) falhas.push(`"${c.pergunta}" → ${r.tipo} [${fontes}] (${r.origem}); esperado ${c.espera} ${c.fonte ?? ''}`);
 }
 const v = compararVaga(readFileSync(new URL('../site/vaga-exemplo.txt', import.meta.url), 'utf8'));
+const l = compararVaga('https://empresa.gupy.io/jobs/desenvolvedor-java-sql'), m = compararVaga('Requisitos: SQL. https://site.com/java');
+if (!l.soLink || l.total || m.soLink || m.uso.length !== 1) falhas.push('link colado no lugar da vaga');
 console.log(`${casos.length} perguntas, ${falhas.length} falhas. Vaga: uso ${v.uso.map((x) => x.nome)} | estudo ${v.estudo.map((x) => x.nome)} | falta ${v.falta.map((x) => x.nome)} | conferir ${v.conferir.map((x) => x.nome)}`);
 if (falhas.length) { console.log(falhas.join('\n')); process.exit(1); }

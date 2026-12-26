@@ -33,7 +33,8 @@ export const TRECHOS = [
   t('caso-vencido', 'casos', 'Carga travada por estoque vencido', ['Uma carga inteira ficava sem mapa de separação por causa de estoque vencido, sem nenhum aviso.', 'Propus um parâmetro opcional e uma mensagem de erro clara, com o endereço e a validade.']),
 
   t('jornada', 'nuvem', 'Jornada Tech AWS, mai a jul 2026', ['Trainee em IA generativa, Jornada Tech AWS, Santander Open Academy, mai a jul 2026', 'Entre os 50 melhores participantes do programa']),
-  t('pratica-aws', 'nuvem', 'O que colocou em prática na AWS', ['Aplicações web próprias em EC2, comparando modelos do Amazon Bedrock por tempo e qualidade de resposta', 'Estudo de arquiteturas com Lambda, SQS, EventBridge, CloudWatch, X-Ray, Auto Scaling, IAM e VPC']),
+  t('pratica-aws', 'nuvem', 'O que colocou em prática na AWS', ['Aplicações web próprias em EC2, comparando modelos do Amazon Bedrock por tempo e qualidade de resposta']),
+  t('estudo-aws', 'nuvem', 'Arquiteturas que estudou na AWS', ['Estudo de arquiteturas com Lambda, SQS, EventBridge, CloudWatch, X-Ray, Auto Scaling, IAM e VPC']),
   t('topicos-ia', 'nuvem', 'Tópicos de IA generativa', ['Como as máquinas são treinadas para aprender', 'Serviços e ferramentas de IA da AWS e seus benefícios', 'Preparação para a certificação AWS Certified AI Practitioner (AIF-C01)']),
   t('topicos-nuvem', 'nuvem', 'Fundamentos de nuvem', ['Computação com Amazon EC2 e armazenamento com Amazon S3', 'Identidade e acesso com IAM', 'Monitoramento com CloudWatch e balanceamento de carga', 'Arquitetura, migração de dados e nuvem híbrida']),
 
@@ -48,5 +49,9 @@ export const TRECHOS = [
   t('curso-wms', 'cursos', 'Curso de WMS', ['Descomplicando WMS, Masterclass', 'Kaizen Solutions, jan 2026']),
   t('ingles', 'cursos', 'Inglês', ['British Council English Online, em curso']),
 ];
+
+// De onde vem cada trecho. O modelo recebe o rótulo e a conferência usa para não deixar estudo virar experiência.
+const PROJETOS = ['pratica-aws', 'nodeapi', 'cinemaapi', 'galaxia', 'juman'], ESTUDO = ['estudo-aws', 'topicos-ia', 'topicos-nuvem', 'jornada'];
+TRECHOS.forEach((x) => { x.natureza = ['formacao', 'ingles'].includes(x.id) ? 'em curso, não concluído' : PROJETOS.includes(x.id) ? 'projeto próprio' : x.grupo === 'cursos' || ESTUDO.includes(x.id) ? 'estudo' : x.grupo === 'perfil' ? 'perfil' : 'trabalho'; });
 
 export const POR_ID = new Map(TRECHOS.map((x) => [x.id, x]));

@@ -4,9 +4,9 @@ Chat para recrutadores: responde sobre a carreira do Felipe só com o que já é
 
 **No ar:** https://caetano0062.github.io/pergunte-ao-felipe/
 
-**Estado:** a página responde sem modelo de IA, com busca BM25 e respostas revisadas à mão. A função da nuvem está pronta e testada com uma IA simulada; ainda não foi ligada.
+**[Como funciona](DOCUMENTACAO.md):** o caminho de uma pergunta, as decisões, os testes e a relação com a certificação AWS AIF-C01.
 
-- `site/nucleo/base.js`: tudo que o chat sabe (33 trechos)
+- `site/nucleo/base.js`: tudo que o chat sabe (34 trechos)
 - `site/nucleo/guarda.js`: o que é bloqueado
 - `site/nucleo/prontas.js`: respostas escritas à mão
 - `site/nucleo/responder.js`: o caminho da pergunta sem nuvem
@@ -28,11 +28,6 @@ As perguntas foram usadas para ajustar as regras, então acertar todas não gara
 Usar só o plano grátis da Cloudflare (Workers Free), sem cartão: 10.000 neurons por dia. Estimativa com o modelo atual: cerca de 300 perguntas por dia.
 Ao acabar, a Cloudflare devolve erro em vez de cobrar, e a página responde com as respostas locais. Não assinar o Workers Paid, que cobra o excedente.
 
-## Ligar a IA
-
-1. Criar a conta grátis em https://dash.cloudflare.com/sign-up e confirmar o e-mail.
-2. Nesta pasta: `npx wrangler login` e autorizar no navegador.
-3. Em `nuvem/`: `npx wrangler deploy` (publica a função; só com o OK do Felipe).
-4. Pôr o endereço em `site/config.js`, rodar as perguntas de teste com a IA real e comparar modelos.
+## Rodar
 
 Para ver o caminho completo sem conta: `node testes/servidor-simulado.mjs` e abrir o chat com `?api=http://localhost:4191`.
